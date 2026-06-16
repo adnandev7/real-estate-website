@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ESTATE | Luxury Living Redefined</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#574500",
+                        "tertiary-container": "#cca730",
+                        "on-primary-fixed": "#1c1b1b",
+                        "background": "#f9f9f9",
+                        "surface-dim": "#dadada",
+                        "surface-variant": "#e2e2e2",
+                        "on-secondary-fixed-variant": "#39475f",
+                        "on-tertiary-container": "#4f3e00",
+                        "secondary-fixed-dim": "#b9c7e4",
+                        "on-tertiary-fixed": "#241a00",
+                        "primary": "#000000",
+                        "primary-container": "#1c1b1b",
+                        "secondary-fixed": "#d6e3ff",
+                        "on-error-container": "#93000a",
+                        "surface": "#f9f9f9",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#444748",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#e9c349",
+                        "surface-container-high": "#e8e8e8",
+                        "secondary": "#515f78",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "outline-variant": "#c4c7c7",
+                        "tertiary": "#735c00",
+                        "on-background": "#1a1c1c",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#e5e2e1",
+                        "inverse-on-surface": "#f1f1f1",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed": "#0d1c32",
+                        "on-secondary-container": "#55637d",
+                        "outline": "#747878",
+                        "on-primary-fixed-variant": "#474746",
+                        "surface-container": "#eeeeee",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#c8c6c5",
+                        "inverse-surface": "#2f3131",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f9f9f9",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#d2e0fe",
+                        "on-surface": "#1a1c1c",
+                        "tertiary-fixed": "#ffe088",
+                        "on-primary-container": "#858383",
+                        "surface-tint": "#5f5e5e",
+                        "surface-container-low": "#f4f3f3",
+                        "surface-container-highest": "#e2e2e2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.5rem",
+                        "md": "0.75rem",
+                        "lg": "1.0rem",
+                        "xl": "1.5rem",
+                        "2xl": "2.0rem",
+                        "3xl": "3.0rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "base": "8px",
+                        "section-gap-desktop": "160px",
+                        "section-gap-mobile": "80px",
+                        "margin-x-mobile": "20px",
+                        "margin-x-desktop": "80px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "display-lg": ["Playfair Display"],
+                        "headline-xl-mobile": ["Playfair Display"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "button": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "headline-xl": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-xl-mobile": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "display-lg-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "button": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "headline-md": ["32px", {"lineHeight": "1.4", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            border-left: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── Modern page scrollbar ── */
+        html {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(0,0,0,0.18) transparent;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0,0,0,0.18);
+            border-radius: 9999px;
+            transition: background 0.2s;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0,0,0,0.38);
+        }
+        ::-webkit-scrollbar-corner {
+            background: transparent;
+        }
+
+        /* ── Hide scrollbar completely on horizontal scroll containers ── */
+        .no-scrollbar {
+            -ms-overflow-style: none;   /* IE / Edge */
+            scrollbar-width: none;      /* Firefox */
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;              /* Chrome / Safari / Opera */
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-tertiary-fixed selection:text-on-tertiary-fixed flex flex-col min-h-screen">
+<!-- Top Navigation Bar -->
+<div class="fixed top-6 left-0 right-0 z-50 flex justify-center px-4 md:px-8 pointer-events-none">
+<header class="pointer-events-auto flex justify-between items-center w-full max-w-container-max h-16 bg-white/95 dark:bg-black/95 backdrop-blur-xl border border-black/5 dark:border-white/10 shadow-[0px_20px_40px_rgba(0,0,0,0.06)] rounded-full px-6 md:px-8">
+<a href="#" class="font-display-lg text-[22px] md:text-[26px] tracking-tighter text-primary dark:text-primary-fixed hover:opacity-80 transition-opacity">ESTATE</a>
+<nav class="hidden md:flex gap-1 relative items-center py-1">
+<div id="nav-indicator" class="absolute h-9 bg-primary/10 dark:bg-white/15 rounded-full transition-all duration-300 ease-out opacity-0 pointer-events-none top-1/2 -translate-y-1/2"></div>
+<a class="nav-link font-button text-[12px] uppercase tracking-widest text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-white transition-all duration-300 px-4 py-2 rounded-full relative z-10 font-medium" href="#projects">Projects</a>
+<a class="nav-link font-button text-[12px] uppercase tracking-widest text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-white transition-all duration-300 px-4 py-2 rounded-full relative z-10 font-medium" href="#amenities">Amenities</a>
+<a class="nav-link font-button text-[12px] uppercase tracking-widest text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-white transition-all duration-300 px-4 py-2 rounded-full relative z-10 font-medium" href="#location">Location</a>
+<a class="nav-link font-button text-[12px] uppercase tracking-widest text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-white transition-all duration-300 px-4 py-2 rounded-full relative z-10 font-medium" href="#contact">Contact</a>
+</nav>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-button text-[12px] uppercase tracking-widest hover:bg-tertiary hover:text-white transition-all duration-300 active:opacity-80 active:scale-95">
+            Book Site Visit
+        </button>
+</header>
+</div>
+<!-- Floating Action Button -->
+<a class="fixed bottom-8 right-8 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-xl hover:scale-110 transition-transform active:scale-95 flex items-center justify-center" href="https://wa.me/#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat</span>
+</a>
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="relative h-screen w-full flex items-center justify-center overflow-hidden bg-black">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-45" data-alt="A cinematic, wide-angle photograph of a sprawling ultra-modern luxury villa at sunset. The architecture features clean lines, floor-to-ceiling glass walls, and a warm interior glow. The foreground shows a perfectly calm infinity pool reflecting the purple and orange sky, while lush, manicured gardens surround the estate. The atmosphere is serene, exclusive, and breathtakingly expensive." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByOf0MF_3tN5Ule1o_ZDX6HdojqK2w-LJeIJBuKFErkN1j7p6qzThsa0tYXgSvonWbCLKGB7OUCh9XS0aGn4i_VIRNkAljTOexe3VUK2cxZKmDgi994vwD6a9NKZm5wmTgkF-rPfBTzbec4SjmctJs2KR5_AbOoa8cqZ-R64lCeOxmxmlbAQO5SMgbde4QBNe-xV1Q49pIPqlfdNELxY9Aktp6BGQYE51SGAxHm-Ta33xDXj5uyYQoG3rCwm-LJGCBL2Y9LfWf8bWY"/>
+<div class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/60"></div>
+</div>
+<div class="relative z-10 text-center text-white px-margin-x-mobile max-w-4xl">
+<p class="font-label-caps text-label-caps uppercase tracking-[0.3em] mb-6 animate-pulse">Luxury Living Redefined</p>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-8">The Obsidian Heights</h1>
+<div class="flex flex-wrap justify-center gap-8 mb-12">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-fixed">location_on</span>
+<span class="font-button text-button uppercase">Prime Location</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-fixed">architecture</span>
+<span class="font-button text-button uppercase">Ultra-Modern Design</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-fixed">hotel_class</span>
+<span class="font-button text-button uppercase">5-Star Amenities</span>
+</div>
+</div>
+<div class="flex flex-col md:flex-row gap-6 justify-center">
+<button class="bg-tertiary hover:bg-on-tertiary-fixed-variant text-white px-10 py-5 rounded-full font-button text-button uppercase tracking-widest transition-all duration-300 hover:scale-[1.02] active:scale-95">
+                    Enquire Now
+                </button>
+<button class="border border-white/50 hover:bg-white/10 text-white px-10 py-5 rounded-full font-button text-button uppercase tracking-widest transition-all duration-300 backdrop-blur-sm hover:scale-[1.02] active:scale-95">
+                    Book Site Visit
+                </button>
+</div>
+</div>
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+<span class="material-symbols-outlined text-white opacity-60">keyboard_double_arrow_down</span>
+</div>
+</section>
+<!-- About Developer (Stats) -->
+<section class="py-section-gap-mobile md:py-section-gap-desktop bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-margin-x-mobile md:px-margin-x-desktop grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+<div class="reveal">
+<p class="font-label-caps text-label-caps text-tertiary uppercase mb-4">Our Legacy</p>
+<h2 class="font-display-lg text-headline-xl mb-6">Crafting Spaces, Shaping Destinies</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10">
+                    For over two decades, ESTATE has been synonymous with architectural excellence and uncompromising quality. We don't just build homes; we curate lifestyles for the world's most discerning individuals.
+                </p>
+<div class="grid grid-cols-2 gap-8">
+<div>
+<p class="font-display-lg text-headline-xl text-primary">15+</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase">Years Experience</p>
+</div>
+<div>
+<p class="font-display-lg text-headline-xl text-primary">50+</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase">Projects Delivered</p>
+</div>
+<div>
+<p class="font-display-lg text-headline-xl text-primary">12k+</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase">Happy Families</p>
+</div>
+<div>
+<p class="font-display-lg text-headline-xl text-primary">10</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase">Global Awards</p>
+</div>
+</div>
+</div>
+<div class="reveal relative h-[600px] rounded-3xl overflow-hidden group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A low-angle, powerful architectural shot of a sleek, glass-and-steel skyscraper reaching into a clear blue sky. The building reflects the surrounding urban environment with sharp, geometric clarity. The lighting is bright and professional, emphasizing the structural integrity and modern aesthetic of the developer's flagship project." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6OtRQSVjKMeoP7-BQK1_Fsb6SHpcShFMYcD--DAB2GRlM8qA7oBdyTVQ7LXrGHWFUl5SGBZtLwYsLulfqw4VBCdPV0Za77saGuAetYvfDJ-vJvVElqVX_bWkKAcEI06D-qhQ4KVFP4jyxfKd0ODeramoexw_76vv7teMmLRuRKREXqmEH9ue8omna35mPZnAnXDgRkaf16O04Xm7n6QXUjfkVyApLcSfmdCmWtqdkiiM0IK1k2-rJQAcIoc8nssMf7sK78Z_Mh9w3"/>
+<div class="absolute inset-0 border-[20px] border-white/10 pointer-events-none rounded-3xl"></div>
+</div>
+</div>
+</section>
+<!-- Projects Section -->
+<section id="projects" class="py-section-gap-mobile md:py-section-gap-desktop bg-surface overflow-hidden">
+<div class="px-margin-x-mobile md:px-margin-x-desktop max-w-container-max mx-auto mb-16 flex justify-between items-end">
+<div class="reveal">
+<p class="font-label-caps text-label-caps text-tertiary uppercase mb-4">Portfolio</p>
+<h2 class="font-display-lg text-headline-xl">Current Masterpieces</h2>
+</div>
+<div class="hidden md:flex gap-4 reveal">
+<button class="p-4 rounded-full border border-outline-variant hover:bg-primary hover:text-white transition-all flex items-center justify-center"><span class="material-symbols-outlined">arrow_back</span></button>
+<button class="p-4 rounded-full border border-outline-variant hover:bg-primary hover:text-white transition-all flex items-center justify-center"><span class="material-symbols-outlined">arrow_forward</span></button>
+</div>
+</div>
+<div class="flex gap-gutter overflow-x-auto pb-10 px-margin-x-mobile md:px-margin-x-desktop snap-x no-scrollbar">
+<!-- Project Card 1 -->
+<div class="min-w-[320px] md:min-w-[450px] snap-center group reveal">
+<div class="relative h-[550px] overflow-hidden rounded-3xl">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A luxury penthouse interior with sweeping views of a coastal city at twilight. The room is styled with charcoal black furniture, gold accents, and white marble flooring. Large glass doors open onto a terrace with a private plunge pool. The mood is sophisticated, calm, and extraordinarily high-end." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8KUhoOKrEMt-9e03fKQ4sWkExHwQRWg8X9_cJG0_d1yk4WCjEW8dH4agr8YIynheGlL0N6LytBy9CXRH5W8TxoSX7pJ2I9XsKXFG7MdLQVMM6vRik3VXnGtnKf6hGd7UUTmxQqr319BzNgP0l4A_l44vtwLtz4SEKLsU1AM7DNTc0YzpNlSE6KqYJ2G4L2yqV6tHiQklP1flROE9qQa2HUtQfbv5Lb-1e7f-_ECQxyTJdS7-5hGW8I2JgVqRL1_BIrASVWF-15JmN"/>
+<div class="absolute bottom-6 left-6 right-6 p-8 glass-card rounded-2xl">
+<p class="font-label-caps text-label-caps text-tertiary mb-2">Ongoing</p>
+<h3 class="font-display-lg text-headline-md mb-4 text-primary">Azure Residences</h3>
+<div class="flex justify-between items-center border-t border-primary/10 pt-4">
+<span class="font-body-md text-on-surface-variant">Malibu, CA</span>
+<span class="font-button text-button text-primary font-bold">From $4.2M</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Project Card 2 -->
+<div class="min-w-[320px] md:min-w-[450px] snap-center group reveal">
+<div class="relative h-[550px] overflow-hidden rounded-3xl">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="An expansive modern mansion in the desert hills, featuring cantilevered roofs and large stone walls. The property is illuminated by warm exterior lighting that highlights the texture of the materials. A series of water features lead to the main entrance. The style is minimalist luxury integrated with natural landscapes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjrfewf1I8oRGqtfkD9n2FEED2hGBqwrclSU6NJNO6tPdKd5NWVrfqGs4AR0k1cMpGjGzd95B-eTN0evJkq3wtc45HA7IuXU2eqtTESZSNqJR0trzDJ1pKIp6SEHw2-AlvaszNMqwWmUhHckXqb3Chq1h9WIeXT3rznfmI7IwPhIQ3axmadOhB4yeXeSIFfwa08dX93tMXuNpk9EpqULYwscbDMasMagx_EnL1DwCRNzQoCJWTGkb97-fDLDN1s-RUfMm_cfdA6RSZ"/>
+<div class="absolute bottom-6 left-6 right-6 p-8 glass-card rounded-2xl">
+<p class="font-label-caps text-label-caps text-tertiary mb-2">Upcoming</p>
+<h3 class="font-display-lg text-headline-md mb-4 text-primary">The Quartz Oasis</h3>
+<div class="flex justify-between items-center border-t border-primary/10 pt-4">
+<span class="font-body-md text-on-surface-variant">Dubai, UAE</span>
+<span class="font-button text-button text-primary font-bold">Registry Open</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Project Card 3 -->
+<div class="min-w-[320px] md:min-w-[450px] snap-center group reveal">
+<div class="relative h-[550px] overflow-hidden rounded-3xl">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A modern luxury estate surrounded by tall pine trees in a mountain setting. The building uses dark charred wood and large glass panels. Smoke rises from an outdoor fire pit on the expansive deck. The lighting is soft and environmental, creating a sense of secluded, high-end privacy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiEdiNEfmlKgRkAue9ufUCmVGwzdr4t_uXiCVlBRUACZuj5iVLhRDrUx5hTIYlF6tPYKXxMIXQ4fQpu2t3FlPrKhKlXc71pJ2o1FD_KbHuT_SHG7ws_RJsD08EleMMI9QsneQU_ArZHR7KlCUcAK0WJ0ijhTh0pZGCO_EfCVlE2yu0jjpZ1KzN_GHV3f3pUo6eh3ly-Nmik_kLmMpT4xp0LDls1oXo1e7VDGFXt2_JNr5ulsd2_6i9vluK8GmF3ybtnzwFLNPJyav-"/>
+<div class="absolute bottom-6 left-6 right-6 p-8 glass-card rounded-2xl">
+<p class="font-label-caps text-label-caps text-tertiary mb-2">Ready to Move</p>
+<h3 class="font-display-lg text-headline-md mb-4 text-primary">Alpine Retreat</h3>
+<div class="flex justify-between items-center border-t border-primary/10 pt-4">
+<span class="font-body-md text-on-surface-variant">Aspen, CO</span>
+<span class="font-button text-button text-primary font-bold">$7.5M</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Highlights & Amenities -->
+<section id="amenities" class="py-section-gap-mobile md:py-section-gap-desktop bg-primary text-white">
+<div class="max-w-container-max mx-auto px-margin-x-mobile md:px-margin-x-desktop">
+<div class="text-center mb-20 reveal">
+<p class="font-label-caps text-label-caps text-tertiary-fixed uppercase mb-4">Elite Living</p>
+<h2 class="font-display-lg text-headline-xl">World-Class Amenities</h2>
+</div>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-16">
+<div class="flex flex-col items-center text-center reveal">
+<div class="w-16 h-16 rounded-full border border-tertiary flex items-center justify-center mb-6 text-tertiary-fixed">
+<span class="material-symbols-outlined text-4xl" data-icon="pool">pool</span>
+</div>
+<h4 class="font-headline-md text-[20px] mb-2">Infinity Pool</h4>
+<p class="font-body-md text-on-primary-container">Heated pool with horizon views</p>
+</div>
+<div class="flex flex-col items-center text-center reveal">
+<div class="w-16 h-16 rounded-full border border-tertiary flex items-center justify-center mb-6 text-tertiary-fixed">
+<span class="material-symbols-outlined text-4xl" data-icon="fitness_center">fitness_center</span>
+</div>
+<h4 class="font-headline-md text-[20px] mb-2">Modern Gym</h4>
+<p class="font-body-md text-on-primary-container">Technogym equipped studio</p>
+</div>
+<div class="flex flex-col items-center text-center reveal">
+<div class="w-16 h-16 rounded-full border border-tertiary flex items-center justify-center mb-6 text-tertiary-fixed">
+<span class="material-symbols-outlined text-4xl" data-icon="concierge">concierge</span>
+</div>
+<h4 class="font-headline-md text-[20px] mb-2">24/7 Concierge</h4>
+<p class="font-body-md text-on-primary-container">Dedicated lifestyle managers</p>
+</div>
+<div class="flex flex-col items-center text-center reveal">
+<div class="w-16 h-16 rounded-full border border-tertiary flex items-center justify-center mb-6 text-tertiary-fixed">
+<span class="material-symbols-outlined text-4xl" data-icon="local_parking">local_parking</span>
+</div>
+<h4 class="font-headline-md text-[20px] mb-2">Valet Parking</h4>
+<p class="font-body-md text-on-primary-container">Secured underground parking</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Location & Landmarks -->
+<section id="location" class="py-section-gap-mobile md:py-section-gap-desktop bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-margin-x-mobile md:px-margin-x-desktop grid grid-cols-1 lg:grid-cols-3 gap-12">
+<div class="lg:col-span-1 reveal">
+<p class="font-label-caps text-label-caps text-tertiary uppercase mb-4">Location</p>
+<h2 class="font-display-lg text-headline-xl mb-8">At the Heart of Influence</h2>
+<ul class="space-y-6">
+<li class="flex items-start gap-4 pb-6 border-b border-outline-variant">
+<span class="material-symbols-outlined text-tertiary">flight</span>
+<div>
+<p class="font-button text-button uppercase text-primary">International Airport</p>
+<p class="font-body-md text-on-surface-variant">15 mins drive via Expressway</p>
+</div>
+</li>
+<li class="flex items-start gap-4 pb-6 border-b border-outline-variant">
+<span class="material-symbols-outlined text-tertiary">shopping_bag</span>
+<div>
+<p class="font-button text-button uppercase text-primary">Luxury Mall &amp; Dining</p>
+<p class="font-body-md text-on-surface-variant">5 mins walk to the promenade</p>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-tertiary">school</span>
+<div>
+<p class="font-button text-button uppercase text-primary">Premium Schools</p>
+<p class="font-body-md text-on-surface-variant">10 mins to academic district</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="lg:col-span-2 h-[500px] bg-surface-dim rounded-3xl overflow-hidden reveal">
+<div class="w-full h-full grayscale hover:grayscale-0 transition-all duration-700 cursor-pointer flex items-center justify-center relative overflow-hidden" data-location="Beverly Hills" style="">
+<img class="w-full h-full object-cover" data-alt="A high-quality, professional aerial photograph of an affluent neighborhood featuring geometric streets, lush green spaces, and modern estates with blue swimming pools. The lighting is bright mid-day sun, creating high contrast and vibrant colors. The overall aesthetic is one of order, luxury, and prestige." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuYJVPs2q7qR9IehY9SNbzbgT2G7gpViT2w4A3UEFcwh6YBwb96vVPNzNRMhoCIA0HMTaz9G-4VSlSJ4vao-dVKbk4_QGGtS6w4knnYh63pIop9EKNjTfB3h4rncN4MjIH37UhczHLgenKkTffOV4n6aFs1Nqivz0oi36j3qjeyOytiPJtbDgy4JAtMiefie1LI-ovjxXo_rSgzohthX5rzBcY44b7fRI-tIQLcChNu6r5XWLunBHAsSRidJBS4XhBkmIetzVHlT5A"/>
+<div class="absolute z-10 p-6 glass-card rounded-2xl text-center">
+<span class="material-symbols-outlined text-primary mb-2">explore</span>
+<p class="font-button text-button uppercase">Interactive Map</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Leads & Booking -->
+<section id="contact" class="py-section-gap-mobile md:py-section-gap-desktop bg-surface-container-high relative overflow-hidden">
+<div class="absolute top-0 right-0 w-1/3 h-full opacity-5 pointer-events-none">
+<span class="material-symbols-outlined text-[400px] text-primary rotate-12">apartment</span>
+</div>
+<div class="max-w-container-max mx-auto px-margin-x-mobile md:px-margin-x-desktop grid grid-cols-1 lg:grid-cols-2 gap-20">
+<div class="reveal">
+<h2 class="font-display-lg text-headline-xl mb-6">Experience the Masterpiece</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-12">
+                    Schedule a private viewing or request a brochure to explore our collection of luxury residences. Our advisors are available for exclusive consultations.
+                </p>
+<div class="space-y-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined">call</span>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Call Us</p>
+<p class="font-body-lg text-primary">+1 (800) 555-ESTATE</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white p-10 md:p-16 shadow-2xl rounded-3xl border border-black/5 reveal">
+<form class="space-y-8">
+<div class="relative">
+<input class="w-full border-t-0 border-x-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-0 py-4 font-body-md bg-transparent placeholder:text-outline" placeholder="Full Name" type="text"/>
+</div>
+<div class="relative">
+<input class="w-full border-t-0 border-x-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-0 py-4 font-body-md bg-transparent placeholder:text-outline" placeholder="Email Address" type="email"/>
+</div>
+<div class="relative">
+<select class="w-full border-t-0 border-x-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-0 py-4 font-body-md bg-transparent text-outline appearance-none">
+<option>Preferred Project</option>
+<option>Azure Residences</option>
+<option>The Quartz Oasis</option>
+<option>Alpine Retreat</option>
+</select>
+</div>
+<button class="w-full bg-primary text-white py-5 rounded-full font-button text-button uppercase tracking-widest hover:bg-tertiary transition-all hover:scale-[1.01] active:scale-95">
+                        Request Private Tour
+                    </button>
+</form>
+</div>
+</div>
+</section>
+<!-- Social Proof (Testimonials) -->
+<section class="py-section-gap-mobile md:py-section-gap-desktop bg-surface overflow-hidden">
+<div class="max-w-container-max mx-auto px-margin-x-mobile md:px-margin-x-desktop">
+<div class="text-center mb-16 reveal">
+<h2 class="font-display-lg text-headline-xl">Resident Voices</h2>
+</div>
+<div class="flex gap-8 overflow-x-auto no-scrollbar snap-x reveal">
+<div class="min-w-[300px] md:min-w-[400px] p-10 bg-white border border-outline-variant rounded-3xl shadow-sm snap-center">
+<div class="flex gap-1 text-tertiary mb-6">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md italic text-on-surface-variant mb-8">"The attention to detail in the craftsmanship is unparalleled. It truly feels like living in a work of art every single day."</p>
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A professional headshot of a middle-aged gentleman with a refined and confident expression, wearing a tailored charcoal suit against a soft-focus architectural background. The lighting is flattering and high-key, suitable for a premium luxury testimonial." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcp-iuWZPY4j2BoGriVY-eFHVn9F-8ZQAGypvHWSMH5CfP4rj98Paa1XyvHIAfYyhj0jC-vlky5CX6xb_PlE142DlJ6Fk9xyIlcRC3hkihslGLzmKVMX4_43vhLdTiH4MfLQZDTGNyC91M7kmRKvBx1ebVWkjtnCW-fAsS6x4ixejkcQQNceCp52XPIgsm2XGhO27prY2Jv5wbodskPEOWH1QQVgeMas-ljxU5Hz-oHct5P0HCVxWK1SHwaQgt77CTv9D6nIx9l1Qg"/>
+<div>
+<p class="font-button text-button text-primary">Julian Thorne</p>
+<p class="font-label-caps text-[10px] text-on-surface-variant uppercase">Entrepreneur</p>
+</div>
+</div>
+</div>
+<div class="min-w-[300px] md:min-w-[400px] p-10 bg-white border border-outline-variant rounded-3xl shadow-sm snap-center">
+<div class="flex gap-1 text-tertiary mb-6">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md italic text-on-surface-variant mb-8">"From the initial inquiry to moving in, the concierge-level service was impeccable. ESTATE exceeds every expectation."</p>
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A professional headshot of an elegant woman with a warm and sophisticated smile, wearing a white silk blouse and gold jewelry. The background is a blurred view of a modern luxury interior. The lighting is soft and ambient, reflecting a high-status professional aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABBskV581bXdmNYpSwGDpFPAMJT1RialKIgxUC6BcKqbv6FOGNLJmP1fOYJ9UWZRB-InvZKfrGP3nrx93ymA8d8-IVIGYqtCUC6q1MEVI3H7BVyaIjMAGxbUKrvAS1bzgFc7qQXtNjStPCmelG-iBeqpCIfDjVDhnV7dLKxUIONzfLPsBpKbtMHFLECbCTkF2W9rqZKaYaaLnydmxVknNTVoNHqfgnky3jCW7I8hOnQEJwC8TB1N4ai6GzYUQDDfgVI6MqdyyHGY6q"/>
+<div>
+<p class="font-button text-button text-primary">Elara Vance</p>
+<p class="font-label-caps text-[10px] text-on-surface-variant uppercase">Design Consultant</p>
+</div>
+</div>
+</div>
+<div class="min-w-[300px] md:min-w-[400px] p-10 bg-white border border-outline-variant rounded-3xl shadow-sm snap-center">
+<div class="flex gap-1 text-tertiary mb-6">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md italic text-on-surface-variant mb-8">"The property layout is a masterclass in privacy and flow. We couldn't imagine living anywhere else."</p>
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A professional headshot of a younger male professional with a calm and intellectual expression, wearing glasses and a simple black cashmere sweater. The lighting is clean and modern, emphasizing a minimalist and successful persona." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByjR5gume4S44n4EgJcEf1pk1miq5VQa2PNWpGiwSeq-34JKoaL6Ix1Gr39mFUnCXgsxo5rktYcJ1eJILjpw89l7tiUqsnpeyBPFbQnZBOi1WJi-TpMaTMGdob5mbGaTlrbby53CKq606QJnPwRlyYTDHPkI-cZqxPLpaququPiVDGcEn9FmhsyAn_J-cSyt-mlzW81YEDqyHEmQYblIoJMBk_bU1OohzGylY2zrMYLAWHG2CnzNg-Z6FVXkzfZnz_vaZtwVu4va3j"/>
+<div>
+<p class="font-button text-button text-primary">Marcus Sterling</p>
+<p class="font-label-caps text-[10px] text-on-surface-variant uppercase">Venture Partner</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-section-gap-mobile md:py-section-gap-desktop bg-surface-container-lowest dark:bg-primary-container border-t border-outline-variant">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-base px-margin-x-mobile md:px-margin-x-desktop max-w-container-max mx-auto">
+<div class="md:col-span-1">
+<div class="font-display-lg text-headline-md text-primary dark:text-primary-fixed mb-6">ESTATE</div>
+<p class="font-body-md text-on-surface-variant dark:text-on-primary-container mb-8">Defining the pinnacle of luxury real estate across the globe.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 flex items-center justify-center rounded-full border border-outline hover:border-primary transition-colors text-primary" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="w-10 h-10 flex items-center justify-center rounded-full border border-outline hover:border-primary transition-colors text-primary" href="#"><span class="material-symbols-outlined">share</span></a>
+<a class="w-10 h-10 flex items-center justify-center rounded-full border border-outline hover:border-primary transition-colors text-primary" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
+</div>
+</div>
+<div>
+<h5 class="font-button text-button uppercase text-primary dark:text-primary-fixed mb-8">Navigation</h5>
+<ul class="space-y-4">
+<li><a class="font-body-md text-on-surface-variant dark:text-on-primary-container hover:text-primary hover:translate-x-1 transition-all inline-block" href="#">Projects</a></li>
+<li><a class="font-body-md text-on-surface-variant dark:text-on-primary-container hover:text-primary hover:translate-x-1 transition-all inline-block" href="#">Amenities</a></li>
+<li><a class="font-body-md text-on-surface-variant dark:text-on-primary-container hover:text-primary hover:translate-x-1 transition-all inline-block" href="#">Location</a></li>
+<li><a class="font-body-md text-on-surface-variant dark:text-on-primary-container hover:text-primary hover:translate-x-1 transition-all inline-block" href="#">Contact</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-button text-button uppercase text-primary dark:text-primary-fixed mb-8">Information</h5>
+<ul class="space-y-4">
+<li><a class="font-body-md text-on-surface-variant dark:text-on-primary-container hover:text-primary hover:translate-x-1 transition-all inline-block" href="#">Privacy Policy</a></li>
+<li><a class="font-body-md text-on-surface-variant dark:text-on-primary-container hover:text-primary hover:translate-x-1 transition-all inline-block" href="#">Terms of Service</a></li>
+<li><a class="font-body-md text-on-surface-variant dark:text-on-primary-container hover:text-primary hover:translate-x-1 transition-all inline-block" href="#">Cookie Policy</a></li>
+<li><a class="font-body-md text-on-surface-variant dark:text-on-primary-container hover:text-primary hover:translate-x-1 transition-all inline-block text-tertiary" href="#">Brochure Download</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-button text-button uppercase text-primary dark:text-primary-fixed mb-8">Headquarters</h5>
+<p class="font-body-md text-on-surface-variant dark:text-on-primary-container mb-4">
+                    90210 Wilshire Blvd, Suite 400<br/>
+                    Beverly Hills, CA 90210
+                </p>
+<p class="font-body-md text-on-surface-variant dark:text-on-primary-container">
+                    contact@estatecollection.com
+                </p>
+</div>
+</div>
+<div class="mt-section-gap-mobile md:mt-20 px-margin-x-mobile md:px-margin-x-desktop max-w-container-max mx-auto pt-8 border-t border-outline-variant text-center">
+<p class="font-body-md text-on-surface-variant dark:text-on-primary-container opacity-60">© 2024 Estate Luxury Collection. All Rights Reserved.</p>
+</div>
+</footer>
+<script>
+        // Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+        // Initial check
+        reveal();
+
+        // Horizontal scroll button logic
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', function() {
+                this.classList.add('scale-95', 'opacity-80');
+            });
+            btn.addEventListener('mouseup', function() {
+                this.classList.remove('scale-95', 'opacity-80');
+            });
+        });
+
+        // Scroll spy & Navbar indicator logic
+        const sections = document.querySelectorAll("section[id]");
+        const navLinks = document.querySelectorAll(".nav-link");
+        const indicator = document.getElementById("nav-indicator");
+
+        function updateIndicator(activeLink) {
+            if (activeLink && indicator) {
+                indicator.style.left = `${activeLink.offsetLeft}px`;
+                indicator.style.width = `${activeLink.offsetWidth}px`;
+                indicator.style.opacity = "1";
+            } else if (indicator) {
+                indicator.style.opacity = "0";
+            }
+        }
+
+        function scrollSpy() {
+            let currentActive = null;
+            const scrollPosition = window.scrollY + window.innerHeight / 3;
+
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    currentActive = section;
+                }
+            });
+
+            if (currentActive) {
+                const activeId = currentActive.getAttribute("id");
+                let linkFound = false;
+                navLinks.forEach((link) => {
+                    if (link.getAttribute("href") === `#${activeId}`) {
+                        link.classList.add("text-primary", "dark:text-white", "font-semibold");
+                        link.classList.remove("text-on-surface-variant", "dark:text-outline-variant");
+                        updateIndicator(link);
+                        linkFound = true;
+                    } else {
+                        link.classList.remove("text-primary", "dark:text-white", "font-semibold");
+                        link.classList.add("text-on-surface-variant", "dark:text-outline-variant");
+                    }
+                });
+                if (!linkFound) {
+                    updateIndicator(null);
+                }
+            } else {
+                navLinks.forEach((link) => {
+                    link.classList.remove("text-primary", "dark:text-white", "font-semibold");
+                    link.classList.add("text-on-surface-variant", "dark:text-outline-variant");
+                });
+                updateIndicator(null);
+            }
+        }
+
+        window.addEventListener("scroll", scrollSpy);
+        window.addEventListener("resize", scrollSpy);
+        setTimeout(scrollSpy, 100);
+
+        // Dynamic offset for smooth scrolling
+        navLinks.forEach((link) => {
+            link.addEventListener("click", function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute("href");
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    const navbarHeight = 100; // offset for floating navbar
+                    const targetPosition = targetSection.offsetTop - navbarHeight;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: "smooth"
+                    });
+                }
+            });
+        });
+    </script>
+</body></html>
